@@ -8,13 +8,13 @@ const bcrypt = require("bcrypt")
 const bcryptSalt = 10
 const salt = bcrypt.genSaltSync(bcryptSalt)
 
-mongoose.connect(process.env.DB, { useUnifiedTopology: true, useNewUrlParser: true })
+mongoose.connect(process.env.DB, {  })
 
 // User.collection.drop();
 // Product.collection.drop();
 // Cart.collection.drop();
 
-const products = [ 
+const products = [
     {
         category: 'handbag',
         name: 'Hermes',
@@ -116,7 +116,7 @@ const createCarts = (userId) =>{
 
 Product.create(products)
     .then(allTheProducts => console.log(`${allTheProducts.length} Products created!`))
-    .catch(err => console.log(`An error ocurred: ${err}`))   
+    .catch(err => console.log(`An error ocurred: ${err}`))
 
 User.create(users)
     .then(userCreated => {
@@ -132,6 +132,6 @@ User.create(users)
         })
         Cart.create(allCarts)
             .then(() => console.log("carritos creados"))
-            .catch(err => console.log(`An error ocurred: ${err}`))      
+            .catch(err => console.log(`An error ocurred: ${err}`))
     })
-    .catch(err => console.log(`An error ocurred: ${err}`))      
+    .catch(err => console.log(`An error ocurred: ${err}`))
