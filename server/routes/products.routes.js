@@ -11,7 +11,7 @@ const requireAdmin = (req, res, next) => {
 
 router.get('/allProducts', (req, res, next) => {
     Product.find()
-    .then(data => res.status(200).json(data)) 
+    .then(data => res.status(200).json(data))
     .catch(err => {res.status(500).json({message: err.message, status: 500})})
 })
 
@@ -28,7 +28,7 @@ router.post('/postProduct', requireAdmin, (req, res, next) => {
 })
 
 router.post('/:id/update', requireAdmin, (req, res, next) => {
-    
+
     console.log(req.body)
     Product.findByIdAndUpdate(req.params.id, req.body)
     .then(updatedProduct => {
@@ -42,7 +42,7 @@ router.post('/:id/delete', requireAdmin, (req, res, next) => {
 
     const {category, name, price, leatherType} = req.body
 
-    Product.findByIdAndRemove(req.params.id, {category, name, price, leatherType})
+    Product.findByIdAndDelete(req.params.id, {category, name, price, leatherType})
     .then((deletedProduct) => {
         console.log(deletedProduct)
         res.status(200).json({ deletedProduct : deletedProduct._id });

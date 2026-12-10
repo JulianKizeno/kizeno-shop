@@ -43,6 +43,13 @@ async function request(url, body, jar = 'default') {
   assert.equal((await request('/api/cart/oneCart/'+user._id)).status,200);
   await mongoose.connection.collection('users').updateOne({username:'securityuser'},{$set:{role:'ADMIN'}});
   res=await request('/api/products/postProduct',{name:'allowed',price:10});assert.equal(res.status,200,res.text);
+  const productId = res.json()._id;
+  assert.equal((await request('/api/products/'+productId+'/update', {price:12.5})).status,200);
+  assert.equal((await request('/api/products/oneProduct/'+productId)).json().price,12.5);
+  const removed = await request('/api/products/'+productId+'/delete', {});
+  assert.equal(removed.status,200);
+  assert.equal(removed.json().deletedProduct,productId);
+
   res=await request('/api/logout',{});assert.equal(res.status,200,res.text);
   assert.equal((await request('/api/loggedin')).status,403);
  } else if(basic) {
